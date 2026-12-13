@@ -44,7 +44,7 @@ export default function ContactSection() {
               <span className="text-primary">{CONTACT_COPY.title}</span>
             </p>
 
-            <p className="mt-4 max-w-[460px] text-[13px] leading-[2] text-muted-foreground">
+            <p className="mt-4 max-w-[560px] text-[13px] leading-[2] text-muted-foreground">
               {CONTACT_COPY.desc}
             </p>
 

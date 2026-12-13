@@ -15,7 +15,7 @@ export default function Marquee({ items, className }: MarqueeProps) {
     >
       {items.map((item) => (
         <span key={item} className="flex items-center">
-          <span className="ds-display px-5 text-[clamp(24px,2.1vw,36px)] whitespace-nowrap text-foreground/30">
+          <span className="ds-display px-6 text-[clamp(22px,1.95vw,34px)] whitespace-nowrap text-foreground/45">
             {item}
           </span>
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary/45" />

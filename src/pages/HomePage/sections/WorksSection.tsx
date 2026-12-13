@@ -38,7 +38,7 @@ function ProjectRow({ project, index }: { project: IProject; index: number }) {
 
   return (
     <Reveal delay={index * 40}>
-      <article className="group grid items-center gap-8 border-t border-border/70 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
+      <article className="group grid items-start gap-8 border-t border-border/70 py-12 lg:grid-cols-12 lg:gap-12 lg:py-14">
         {/* 序号 + 文案 */}
         <div className={cn('lg:col-span-6', flipped && 'lg:order-2')}>
           <div className="flex items-start gap-5">
@@ -145,9 +145,10 @@ export default function WorksSection() {
               <span className="h-3 w-px bg-border" />
               <span className="ds-label text-muted-foreground/60">SELECTED WORKS / 精选作品</span>
             </div>
-            <h2 className="mt-5 max-w-[760px] text-[clamp(28px,3.2vw,52px)] leading-[1.16] tracking-[-0.02em] text-foreground">
+            <h2 className="mt-5 max-w-[820px] text-[clamp(28px,3.1vw,50px)] leading-[1.2] tracking-[-0.02em] text-foreground">
               四件真正落地的东西，
-              <span className="text-foreground/45">每一件都带着它的背景。</span>
+              <br />
+              <span className="text-foreground/40">每一件都带着它的背景。</span>
             </h2>
           </div>
           <p className="max-w-[320px] text-[12.5px] leading-[1.95] text-muted-foreground">

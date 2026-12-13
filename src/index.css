@@ -326,7 +326,7 @@
     letter-spacing: -0.055em;
     line-height: 0.76;
     text-transform: uppercase;
-    color: color-mix(in srgb, var(--foreground) 7%, transparent);
+    color: color-mix(in srgb, var(--foreground) 9%, transparent);
     user-select: none;
     pointer-events: none;
   }
