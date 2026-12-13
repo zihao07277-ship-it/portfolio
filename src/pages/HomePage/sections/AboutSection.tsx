@@ -39,7 +39,7 @@ const BASIC_INFO = [
 
 export default function AboutSection() {
   return (
-    <PageSection id="about" className="relative overflow-hidden">
+    <PageSection id="about" className="panel-rise relative -mt-6 overflow-hidden">
       <span aria-hidden className="giant-word block text-center text-[clamp(64px,11.4vw,178px)]">
         ABOUT
       </span>
