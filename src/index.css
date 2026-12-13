@@ -301,6 +301,57 @@
     animation: ds-beam 5s linear infinite;
     pointer-events: none;
   }
+
+  /* 金属字：银色渐变字面，参考片头的立体银字 */
+  .metal {
+    background-image: linear-gradient(
+      177deg,
+      #ffffff 4%,
+      #eef1f3 20%,
+      #b6bec6 44%,
+      #6f767e 60%,
+      #aab2ba 76%,
+      #f2f5f7 96%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* 压在内容后面的超大灰字 */
+  .giant-word {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    letter-spacing: -0.055em;
+    line-height: 0.76;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--foreground) 7%, transparent);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* 首屏角色：从下方升起，之后轻微浮动 */
+  .hero-figure {
+    animation:
+      ds-figure-in 1.5s cubic-bezier(0.16, 1, 0.3, 1) both,
+      ds-figure-float 9s ease-in-out 1.5s infinite;
+    will-change: transform;
+  }
+
+  /* 渐变胶囊按钮：参考片头的 Contact 按钮 */
+  .pill-gradient {
+    background-image: linear-gradient(102deg, #2ee6f0 0%, #4f7df3 48%, #a855f7 100%);
+    box-shadow:
+      0 10px 36px -12px color-mix(in srgb, #4f7df3 70%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #ffffff 42%, transparent);
+  }
+
+  /* 面板上浮：圆角大板压住上一屏 */
+  .panel-rise {
+    border-top-left-radius: 44px;
+    border-top-right-radius: 44px;
+  }
 }
 
 @keyframes ds-line-in {
@@ -362,9 +413,31 @@
   }
 }
 
+@keyframes ds-figure-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16%, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ds-figure-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -1.4%, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sweep-band,
-  .grain-layer {
+  .grain-layer,
+  .hero-figure {
     animation: none;
   }
   .ds-line {

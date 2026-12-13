@@ -1,6 +1,6 @@
 // EXPORTS: IProfileStat{value,unit,label,note} / IExperienceItem{period,org,role,points}
-//          IProject{no,title,subtitle,role,period,tags,metric} / IAdvantage{icon,title,desc}
-//          IContactItem{label,value,href,copyable} / INavItem{id,label} / ICert{label}
+//          IProject{no,title,subtitle,company,role,period,tags,metric,points}
+//          IAdvantage{icon,title,desc} / IContactItem / INavItem / ICert
 //          PROFILE / HERO / STATS / INTRO / CONTACTS / EXPERIENCES / EDUCATION
 //          AWARDS / CERTS / PROJECTS / ADVANTAGES / CONTACT_COPY / NAV_ITEMS
 import {
@@ -36,10 +36,13 @@ export interface IProject {
   no: string;
   title: string;
   subtitle: string;
+  /** 这段作品所属的公司／项目背景，用于把经历并进作品 */
+  company: string;
   role: string;
   period: string;
   tags: string[];
   metric: string;
+  points: string[];
 }
 
 export interface IAdvantage {
@@ -60,9 +63,9 @@ export interface ICert {
 }
 
 export const NAV_ITEMS: INavItem[] = [
-  { id: 'work', label: '经历与项目' },
-  { id: 'advantages', label: '个人优势' },
-  { id: 'contact', label: '联系方式' },
+  { id: 'work', label: '作品' },
+  { id: 'advantages', label: '优势' },
+  { id: 'contact', label: '联系' },
 ];
 
 export const PROFILE = {
@@ -70,12 +73,11 @@ export const PROFILE = {
   nameEn: 'WANG ZIHAO',
   role: '视觉设计师 / AIGC 视觉',
   city: '南京',
-  age: '25',
+  age: '26',
   years: '3 年',
   target: '视觉设计师',
   salary: '10–15K',
-  heroImage: '/assets/hero-cover.jpg',
-  heroImageSm: '/assets/hero-cover-sm.jpg',
+  heroCharacter: '/assets/hero-character-clean.png',
   heroCaption: '3D CHARACTER — AIGC VISUAL STUDY',
   heroMeta: '2026 / PORTFOLIO',
 };
@@ -87,9 +89,18 @@ export const HERO = {
   titleCn: '王子豪 — 视觉设计师 / AIGC 视觉',
   claim: '把「想要的感觉」，做成能交付的视觉系统。',
   desc: '三年互联网与 AIGC 视觉设计：电商界面、大促主视觉、品牌 IP，以及把 AI 工作流接进真实项目。亚宠展与双 11 主视觉负责人。',
-  primaryCta: '查看经历与项目',
+  primaryCta: '查看作品',
   secondaryCta: '联系我',
+  scrollHint: 'SCROLL TO WORKS',
 };
+
+/** 首屏底部的横向作品索引条 */
+export const HERO_TICKER: { no: string; title: string; year: string }[] = [
+  { no: '01', title: '亚洲宠物展', year: '2024' },
+  { no: '02', title: '双 11 大促主视觉', year: '2024' },
+  { no: '03', title: '品牌 IP 系列视觉', year: '2025' },
+  { no: '04', title: 'AIGC 视觉工作流', year: '2026' },
+];
 
 export const STATS: IProfileStat[] = [
   { value: '3', unit: '年', label: '互联网 / AIGC 视觉', note: '从执行到主视觉负责人' },
@@ -99,7 +110,7 @@ export const STATS: IProfileStat[] = [
 ];
 
 export const INTRO: string[] = [
-  '我是王子豪，环境艺术设计本科，三年互联网视觉。做过电商平台界面、大促主视觉、品牌 IP 系列，也做过 AIGC 设计讲师——带客户把 AI 工作流真正接进项目里。',
+  '我是王子豪，环境艺术设计本科，三年互联网视觉。做过电商平台界面、大促主视觉、品牌 IP 系列，也把自己搭的 AIGC 工作流做成可复用的课件。',
   '我的习惯是先把「想要的感觉」翻译成可以做的方案：拆需求、定视觉方向，然后盯物料、盯节点、盯上线。亚宠展和双 11 两次主视觉我都是负责人，从排期到现场一路跟到底。',
   '现在我在找视觉设计 / AIGC 视觉的岗位。比起只交一张好看的图，我更想交一套能复用、能被验收的视觉系统。',
 ];
@@ -117,9 +128,9 @@ export const EXPERIENCES: IExperienceItem[] = [
     org: '自主择业',
     role: 'AIGC 设计讲师',
     points: [
-      '负责 AIGC 设计交付，对接客户需求、制定学习路径，跟进问题响应与验收',
-      '主导「AI + 电商视觉」实战课程体系落地，输出课件与案例库，帮客户把 AI 工作流接进真实项目',
-      '承接课后答疑与续费转化，跟踪 Seedream、Nano Banana 等模型迭代并更新教学 SOP',
+      '主导「AI + 电商视觉」实战课程体系落地，输出课件与案例库',
+      '把 Seedream、Nano Banana 等模型接进真实视觉生产，沉淀可复用的提示词与素材库',
+      '跟踪模型迭代，持续更新教学与交付 SOP',
     ],
   },
   {
@@ -172,42 +183,65 @@ export const CERTS: ICert[] = [
   { label: '退伍证' },
 ];
 
+/**
+ * 作品在前，经历并进作品：每张作品直接带上它在哪家公司、什么角色、什么时候做的。
+ */
 export const PROJECTS: IProject[] = [
   {
     no: '01',
     title: '2024 亚洲宠物展',
-    subtitle: '展会主视觉与全套物料',
+    subtitle: '展会主视觉与全套落地物料',
+    company: '南京眼缘儿科技有限公司',
     role: '设计负责人',
     period: '2024.08',
     tags: ['主视觉', '展会物料', '现场落地'],
     metric: '全流程主导',
+    points: [
+      '统筹展会主视觉、展位物料与现场导视的全套输出',
+      '对接搭建与印刷供应商，把设计一路盯到现场落地',
+    ],
   },
   {
     no: '02',
     title: '双 11 / 双 12 大促主视觉',
     subtitle: '电商大促视觉体系',
+    company: '南京眼缘儿科技有限公司',
     role: '设计负责人',
     period: '2024.11 — 2024.12',
     tags: ['大促视觉', '视觉策略', '转化'],
     metric: '单场销售额 100W+',
+    points: [
+      '主视觉与跨渠道资源位一整套输出，统一大促视觉语言',
+      '压缩改稿轮次，大促期间实时响应上线节奏',
+    ],
   },
   {
     no: '03',
     title: '品牌 IP 系列视觉',
     subtitle: '社交媒体内容体系',
+    company: '南京星集网络科技有限公司',
     role: '视觉设计师',
     period: '2025',
     tags: ['品牌 IP', '社媒内容', '视觉一致性'],
     metric: '品牌影响力放大',
+    points: [
+      '为品牌搭 IP 形象与社媒内容体系，统一视觉语言',
+      '输出可复用模板库，压缩日常出图时间',
+    ],
   },
   {
     no: '04',
     title: 'AIGC 视觉工作流',
-    subtitle: '课程体系与交付 SOP',
+    subtitle: '模型接入与交付 SOP',
+    company: '自主择业',
     role: 'AIGC 设计讲师',
     period: '2026',
     tags: ['AI 工具', '流程提效', '标准化'],
-    metric: '续费与复购 +30%',
+    metric: 'SOP 化落地',
+    points: [
+      '把 Seedream / Nano Banana 等模型接进视觉生产流程',
+      '沉淀提示词库与案例库，把重复劳动交给工具',
+    ],
   },
 ];
 
@@ -215,7 +249,7 @@ export const ADVANTAGES: IAdvantage[] = [
   {
     icon: MessagesSquare,
     title: '需求转译',
-    desc: '能把客户嘴里的「再高级一点」拆成可执行的方向，也能在预算和排期里给出替代方案。',
+    desc: '能把「再高级一点」拆成可执行的方向，也能在预算和排期里给出替代方案。',
   },
   {
     icon: CalendarClock,
@@ -246,26 +280,6 @@ export const ADVANTAGES: IAdvantage[] = [
 
 export const CONTACT_COPY = {
   lead: '下一步，',
-  title: '聊聊你的项目。',
+  title: '一起做点好东西。',
   desc: '如果你需要一个能把需求翻译成方案、也愿意盯到上线的人，我们可以先聊二十分钟。',
 };
-
-export interface IWorkModule extends IExperienceItem {
-  /** 该段经历对应的项目编号（PROJECTS.no） */
-  projectNos: string[];
-  /** 没有对应项目时的说明 */
-  note?: string;
-}
-
-/** 工作经历与项目合并后的模块：每段经历带上它产出的项目 */
-export const WORK_MODULES: IWorkModule[] = [
-  { ...EXPERIENCES[0], projectNos: ['04'] },
-  { ...EXPERIENCES[1], projectNos: ['03'] },
-  { ...EXPERIENCES[2], projectNos: ['01', '02'] },
-  {
-    ...EXPERIENCES[3],
-    projectNos: [],
-    note: '服役期间没有对外商业项目，这一段留下的是执行、协同和按时交付的习惯。',
-  },
-];
-

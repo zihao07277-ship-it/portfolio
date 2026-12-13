@@ -99,18 +99,20 @@ function collectRoutePaths(srcDir: string): string[] {
   return [...paths];
 }
 
-// GitHub Pages 构建：静态托管不走妙搭分层产物，直接输出标准 dist，
-// 并把 base 设为仓库子路径（如 /-/），保证 index.html 与 public/ 资源都能命中。
+// GitHub Pages / Vercel 构建：静态托管不走妙搭分层产物，直接输出标准 dist；
+// Pages 需要仓库子路径 base，Vercel 部署在域名根目录，base 为 /。
 const isPagesBuild = process.env.PAGES_BUILD === '1';
-const pagesBase = process.env.PAGES_BASE || '/';
-const effectiveBasePath = isPagesBuild ? pagesBase : basePath;
+const isVercelBuild = process.env.VERCEL === '1';
+const isStaticBuild = isPagesBuild || isVercelBuild;
+const staticBase = isPagesBuild ? process.env.PAGES_BASE || '/' : '/';
+const effectiveBasePath = isStaticBuild ? staticBase : basePath;
 
 export default defineConfig(({ command }) => ({
-  plugins: isPagesBuild
+  plugins: isStaticBuild
     ? [react(), tailwindcss()]
     : [react(), tailwindcss(), miaodaOutputPlugin(), sparkJsonPlugin()],
   // 生产构建：JS/CSS 引用带 CDN 前缀（无 CDN 时退回 base path）；dev 恒为 /
-  base: command === 'build' ? (isPagesBuild ? pagesBase : cdnPrefix || basePath) : '/',
+  base: command === 'build' ? (isStaticBuild ? staticBase : cdnPrefix || basePath) : '/',
   define: {
     // 路由 basename 与资源前缀解耦，单独注入
     'import.meta.env.MIAODA_CLIENT_BASE_PATH': JSON.stringify(effectiveBasePath),
@@ -121,6 +123,6 @@ export default defineConfig(({ command }) => ({
     },
   },
   build: {
-    outDir: isPagesBuild ? 'dist' : 'dist/client',
+    outDir: isStaticBuild ? 'dist' : 'dist/client',
   },
 }));
