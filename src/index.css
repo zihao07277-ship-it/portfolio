@@ -339,6 +339,25 @@
     will-change: transform;
   }
 
+  /* 白色贴纸描边 + 落影，保持角色原样只加轮廓 */
+  .sticker {
+    filter:
+      drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
+      drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95))
+      drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.75))
+      drop-shadow(0 26px 46px rgba(0, 0, 0, 0.6));
+  }
+
+  /* 涂鸦与软件图标：缓慢上下漂浮 */
+  .doodle,
+  .chip-float {
+    animation: ds-drift 9s ease-in-out infinite;
+  }
+
+  .chip-float {
+    animation-duration: 7s;
+  }
+
   /* 渐变胶囊按钮：参考片头的 Contact 按钮 */
   .pill-gradient {
     background-image: linear-gradient(102deg, #2ee6f0 0%, #4f7df3 48%, #a855f7 100%);
@@ -434,10 +453,25 @@
   }
 }
 
+/* 涂鸦 / 图标漂浮：轻微位移与旋转，不改变构图 */
+@keyframes ds-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(3deg);
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sweep-band,
   .grain-layer,
-  .hero-figure {
+  .hero-figure,
+  .doodle,
+  .chip-float {
     animation: none;
   }
   .ds-line {

@@ -64,7 +64,7 @@ export interface ICert {
 
 export const NAV_ITEMS: INavItem[] = [
   { id: 'work', label: '作品' },
-  { id: 'advantages', label: '优势' },
+  { id: 'about', label: '简介' },
   { id: 'contact', label: '联系' },
 ];
 
@@ -282,4 +282,14 @@ export const CONTACT_COPY = {
   lead: '下一步，',
   title: '一起做点好东西。',
   desc: '如果你需要一个能把需求翻译成方案、也愿意盯到上线的人，我们可以先聊二十分钟。',
+};
+
+/** 结尾一页：联系谢语 */
+export const CLOSING = {
+  eyebrow: 'THANKS / 联系谢语',
+  titleEnTop: 'THANKS',
+  titleEnBottom: 'FOR WATCHING',
+  lead: '谢谢你看到这里。',
+  desc: '这套作品集里的每一件东西，都是被排期、预算和现场逼出来的。如果其中有你想聊的部分，随时找我。',
+  sign: 'WANG ZIHAO · NANJING · 2026',
 };

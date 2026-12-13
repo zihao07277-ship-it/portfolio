@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import PageSection from '@/components/PageSection';
 import Reveal from '@/components/Reveal';
 import TiltCard from '@/components/TiltCard';
-import { EDUCATION, EXPERIENCES, PROJECTS, type IProject } from '@/data/profile';
+import { PROJECTS, type IProject } from '@/data/profile';
 import { cn } from '@/lib/utils';
 
 function ProjectImage({ project }: { project: IProject }) {
@@ -93,40 +93,6 @@ function ProjectRow({ project, index }: { project: IProject; index: number }) {
   );
 }
 
-/** 履历：并进作品模块尾部，只留时间和角色，不重复作品内容 */
-function ResumeStrip() {
-  return (
-    <div className="border-t border-border/70 pt-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <p className="ds-label text-muted-foreground/70">RESUME / 履历</p>
-        <p className="ds-label text-muted-foreground/40">2021 — 2026</p>
-      </div>
-
-      <div className="mt-6 divide-y divide-border/60 border-y border-border/60">
-        {EXPERIENCES.map((item) => (
-          <div
-            key={item.org + item.period}
-            className="grid gap-1.5 py-4 lg:grid-cols-12 lg:items-baseline lg:gap-6"
-          >
-            <span className="ds-label text-muted-foreground/55 lg:col-span-3">{item.period}</span>
-            <span className="text-[14px] text-foreground/90 lg:col-span-6">{item.org}</span>
-            <span className="text-[12px] tracking-[0.06em] text-primary/80 lg:col-span-3 lg:text-right">
-              {item.role}
-            </span>
-          </div>
-        ))}
-        <div className="grid gap-1.5 py-4 lg:grid-cols-12 lg:items-baseline lg:gap-6">
-          <span className="ds-label text-muted-foreground/55 lg:col-span-3">{EDUCATION.period}</span>
-          <span className="text-[14px] text-foreground/90 lg:col-span-6">{EDUCATION.org}</span>
-          <span className="text-[12px] tracking-[0.06em] text-muted-foreground lg:col-span-3 lg:text-right">
-            {EDUCATION.role}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function WorksSection() {
   return (
     <PageSection id="work" className="relative overflow-hidden">
@@ -152,7 +118,7 @@ export default function WorksSection() {
             </h2>
           </div>
           <p className="max-w-[320px] text-[12.5px] leading-[1.95] text-muted-foreground">
-            作品按时间倒序排，每张卡上直接写清它在哪家公司、什么角色、什么时候做的——经历不单开一页。
+            作品按时间倒序排，每张卡上写清它在哪家公司、什么角色、什么时候做的。完整的经历在下一板块。
           </p>
         </div>
 
@@ -160,10 +126,6 @@ export default function WorksSection() {
           {PROJECTS.map((project, index) => (
             <ProjectRow key={project.no} project={project} index={index} />
           ))}
-        </div>
-
-        <div className="mt-4">
-          <ResumeStrip />
         </div>
       </div>
     </PageSection>

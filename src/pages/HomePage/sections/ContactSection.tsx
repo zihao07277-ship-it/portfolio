@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Phone } from 'lucide-react';
-import { CONTACT_COPY, CONTACTS, PROFILE } from '@/data/profile';
+import { CLOSING, CONTACTS, PROFILE } from '@/data/profile';
 
 export default function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -30,22 +30,21 @@ export default function ContactSection() {
             <div className="flex items-center gap-4">
               <span className="ds-label text-primary/80">03</span>
               <span className="h-3 w-px bg-border" />
-              <span className="ds-label text-muted-foreground/60">CONTACT / 联系方式</span>
+              <span className="ds-label text-muted-foreground/60">{CLOSING.eyebrow}</span>
             </div>
 
-            <h2 className="ds-display metal mt-8 text-[clamp(48px,7.4vw,132px)] leading-[0.86]">
-              LET&apos;S
+            <h2 className="ds-display metal mt-8 text-[clamp(44px,6.6vw,116px)] leading-[0.9]">
+              {CLOSING.titleEnTop}
               <br />
-              TALK
+              <span className="text-[0.56em]">{CLOSING.titleEnBottom}</span>
             </h2>
 
-            <p className="mt-8 max-w-[540px] text-[clamp(17px,1.4vw,22px)] leading-[1.6] tracking-[-0.01em] text-foreground/80">
-              {CONTACT_COPY.lead}
-              <span className="text-primary">{CONTACT_COPY.title}</span>
+            <p className="mt-8 max-w-[560px] text-[clamp(17px,1.4vw,22px)] leading-[1.6] tracking-[-0.01em] text-foreground/85">
+              {CLOSING.lead}
             </p>
 
             <p className="mt-4 max-w-[560px] text-[13px] leading-[2] text-muted-foreground">
-              {CONTACT_COPY.desc}
+              {CLOSING.desc}
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
@@ -66,6 +65,8 @@ export default function ContactSection() {
                 {copied ? '微信号已复制' : '复制微信号'}
               </button>
             </div>
+
+            <p className="ds-label mt-10 text-muted-foreground/40">{CLOSING.sign}</p>
           </div>
 
           <div className="lg:col-span-5 lg:self-end">

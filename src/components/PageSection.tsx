@@ -14,7 +14,7 @@ export default function PageSection({ id, children, className }: PageSectionProp
       id={id}
       className={cn('relative scroll-mt-[72px] border-t border-border/70', className)}
     >
-      <div className="mx-auto w-full max-w-[1700px] px-6 py-28 lg:px-10 lg:py-40">
+      <div className="mx-auto w-full max-w-[1700px] px-6 py-24 lg:px-10 lg:py-32">
         {children}
       </div>
     </section>

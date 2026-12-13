@@ -1,7 +1,7 @@
 import HeroSection from './sections/HeroSection';
 import WorksSection from './sections/WorksSection';
 import CapabilityBand from './sections/CapabilityBand';
-import AdvantagesSection from './sections/AdvantagesSection';
+import AboutSection from './sections/AboutSection';
 import ContactSection from './sections/ContactSection';
 
 export default function HomePage() {
@@ -10,7 +10,7 @@ export default function HomePage() {
       <HeroSection />
       <WorksSection />
       <CapabilityBand />
-      <AdvantagesSection />
+      <AboutSection />
       <ContactSection />
     </main>
   );
