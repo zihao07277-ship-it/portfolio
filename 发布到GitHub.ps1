@@ -26,4 +26,4 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ''
 Write-Host '已推送。约 1～2 分钟后线上生效：' -ForegroundColor Cyan
-Write-Host 'https://zihao07277-ship-it.github.io/-/'
+Write-Host 'https://zihao07277-ship-it.github.io/portfolio/'
