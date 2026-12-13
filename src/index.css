@@ -371,6 +371,28 @@
     border-top-left-radius: 44px;
     border-top-right-radius: 44px;
   }
+
+  /* 首屏眼睛跟随：拖视频时间轴换帧，素材本身不重绘不变形 */
+  .gaze-panel {
+    --mx: 50%;
+    --my: 40%;
+    --spot: 0;
+  }
+
+  .gaze-spot {
+    background: radial-gradient(
+      34% 34% at var(--mx) var(--my),
+      color-mix(in srgb, #ffffff 22%, transparent),
+      transparent 72%
+    );
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--spot, 0) * 0.85);
+    transition: opacity 0.55s ease;
+  }
+
+  .gaze-dot {
+    animation: ds-pulse 2.6s ease-out infinite;
+  }
 }
 
 @keyframes ds-line-in {
@@ -450,6 +472,18 @@
   }
   50% {
     transform: translate3d(0, -1.4%, 0);
+  }
+}
+
+@keyframes ds-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 60%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
   }
 }
 

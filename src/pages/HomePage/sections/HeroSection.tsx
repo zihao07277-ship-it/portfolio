@@ -2,76 +2,16 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { HERO, HERO_TICKER, PROFILE } from '@/data/profile';
 import { assetUrl } from '@/lib/asset';
+import GazeVideo from '@/components/GazeVideo';
 
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-const DOODLE_PATHS = {
-  star: <path d="M14 2.5 17.2 10.6 25.6 11.2 19.2 16.7 21.2 25 14 20.4 6.8 25 8.8 16.7 2.4 11.2 10.8 10.6Z" />,
-  x: (
-    <>
-      <path d="M4 4 22 22" />
-      <path d="M22 4 4 22" />
-    </>
-  ),
-  box: <rect x="5" y="5" width="16" height="16" rx="1.5" />,
-  spark: <path d="M14 1.5 15.6 8.6 22.5 10.2 15.6 11.8 14 19 12.4 11.8 5.5 10.2 12.4 8.6Z" />,
-} as const;
-
-/** 手绘涂鸦：星星 / 叉 / 方框 / 闪光 */
-function Doodle({
-  shape,
-  className,
-  delay,
-}: {
-  shape: keyof typeof DOODLE_PATHS;
-  className: string;
-  delay?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 28 28"
-      className={`doodle pointer-events-none absolute fill-none stroke-white/35 ${className}`}
-      style={delay ? { animationDelay: delay } : undefined}
-      aria-hidden
-    >
-      <g strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-        {DOODLE_PATHS[shape]}
-      </g>
-    </svg>
-  );
-}
-
-/** 悬浮的软件图标 */
-function AppChip({
-  label,
-  bg,
-  color,
-  className,
-  delay,
-}: {
-  label: string;
-  bg: string;
-  color: string;
-  className: string;
-  delay?: string;
-}) {
-  return (
-    <span
-      className={`chip-float pointer-events-none absolute grid place-items-center rounded-[10px] border text-[15px] font-semibold tracking-[-0.02em] select-none ${className}`}
-      style={{ backgroundColor: bg, color, borderColor: `${color}44`, animationDelay: delay }}
-      aria-hidden
-    >
-      {label}
-    </span>
-  );
-}
-
 export default function HeroSection() {
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // 视差：巨字慢、角色略快，形成前后层次
+  // 轻微视差：滚动时画面淡出，给下一屏腾位置
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
@@ -80,9 +20,8 @@ export default function HeroSection() {
     let raf = 0;
     const apply = () => {
       const y = Math.min(window.scrollY, 900);
-      el.style.setProperty('--type-y', `${y * 0.12}px`);
-      el.style.setProperty('--fig-y', `${y * 0.2}px`);
-      el.style.setProperty('--stage-fade', `${Math.max(0, 1 - y / 780)}`);
+      el.style.setProperty('--stage-fade', `${Math.max(0, 1 - y / 820)}`);
+      el.style.setProperty('--stage-y', `${y * 0.06}px`);
       raf = 0;
     };
     const onScroll = () => {
@@ -100,65 +39,47 @@ export default function HeroSection() {
   return (
     <section id="hero" className="relative bg-background">
       <h1 className="sr-only">
-        {HERO.titleEnTop} {HERO.titleEnBottom} — 王子豪，视觉设计师 / AIGC 视觉
+        {HERO.titleEnTop} {HERO.titleEnBottom} — {HERO.titleCn}
       </h1>
 
       <div
         ref={stageRef}
-        className="relative h-[calc(100svh-172px)] min-h-[620px] overflow-hidden"
+        className="relative h-[calc(100svh-172px)] min-h-[560px] overflow-hidden bg-black"
         style={{ opacity: 'var(--stage-fade, 1)' }}
       >
-        {/* 背景光场：底子不变，只在角色身后提亮 */}
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute top-[46%] left-1/2 h-[54vw] w-[54vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(79,125,243,0.18)_0%,rgba(46,230,240,0.06)_40%,transparent_70%)] blur-[8px]" />
-          <div className="grid-plate absolute inset-0 opacity-[0.16]" />
-          <div className="grain-layer absolute inset-0 opacity-25" />
-        </div>
-
-        {/* 涂鸦层 */}
-        <Doodle shape="star" className="top-[18%] left-[7%] h-7 w-7" />
-        <Doodle shape="x" className="top-[34%] left-[16%] h-5 w-5" delay="1.4s" />
-        <Doodle shape="box" className="top-[13%] left-[26%] h-6 w-6" delay="2.2s" />
-        <Doodle shape="spark" className="top-[62%] left-[10%] h-5 w-5" delay="0.8s" />
-        <Doodle shape="star" className="top-[10%] right-[26%] h-8 w-8" delay="3s" />
-        <Doodle shape="x" className="top-[30%] right-[12%] h-6 w-6" delay="1.9s" />
-        <Doodle shape="spark" className="top-[56%] right-[7%] h-5 w-5" delay="2.6s" />
-
-        {/* 一行巨字：压在角色身后，只被挡住下半部分 */}
+        {/* 主视觉：16:9 素材，居中铺满主体区域，不裁不拉伸 */}
         <div
-          className="pointer-events-none absolute inset-x-0 top-[12%] z-10 overflow-hidden"
-          style={{ transform: 'translate3d(0, var(--type-y, 0), 0)' }}
+          className="absolute inset-0"
+          style={{ transform: 'translate3d(0, var(--stage-y, 0), 0)' }}
         >
-          <p className="ds-display metal ds-line mx-auto w-full max-w-[1700px] px-6 text-center text-[clamp(26px,8.4vw,148px)] leading-[0.92] whitespace-nowrap lg:px-10">
-            VISUAL DESIGNER
-          </p>
-        </div>
-
-        {/* 角色：居中悬浮，完整不裁切 */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-[2%] z-20 flex h-full items-end justify-center"
-          style={{ transform: 'translate3d(0, var(--fig-y, 0), 0)' }}
-        >
-          <img
-            src={assetUrl(PROFILE.heroCharacter)}
-            alt="3D 角色形象：抱笔手绘的卡通角色与小猫（AIGC 视觉研究）"
-            className="hero-figure sticker h-[80%] w-auto max-w-none object-contain"
+          <GazeVideo
+            src={assetUrl(PROFILE.heroVideo)}
+            poster={assetUrl(PROFILE.heroPoster)}
+            className="select-none"
           />
         </div>
 
-        {/* 软件图标，贴在角色两侧 */}
-        <AppChip label="Ai" bg="#3b1400" color="#ff9a00" className="top-[27%] left-[29%] z-30 h-11 w-11" delay="0.4s" />
-        <AppChip label="Ps" bg="#001e36" color="#31a8ff" className="bottom-[32%] left-[22%] z-30 h-12 w-12" delay="1.6s" />
-        <AppChip label="Pr" bg="#2a0634" color="#ea77ff" className="right-[23%] bottom-[28%] z-30 h-11 w-11" delay="2.4s" />
+        {/* 四周往里压暗，让画面边缘融进底色 */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(122%_106%_at_50%_44%,transparent_50%,rgba(6,7,8,0.8)_100%)]" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-[9%] bg-[linear-gradient(90deg,#060708_0%,rgba(6,7,8,0.6)_46%,transparent_100%)]" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-[9%] bg-[linear-gradient(270deg,#060708_0%,rgba(6,7,8,0.6)_46%,transparent_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[16%] bg-[linear-gradient(180deg,rgba(6,7,8,0.85)_0%,transparent_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[36%] bg-[linear-gradient(0deg,rgba(6,7,8,0.96)_0%,rgba(6,7,8,0.72)_38%,transparent_100%)]" />
 
-        {/* 四角信息，中间留干净 */}
-        <div className="absolute bottom-8 left-6 z-30 max-w-[360px] lg:bottom-10 lg:left-10">
+        {/* 四角信息 */}
+        <div className="absolute bottom-8 left-6 z-20 max-w-[360px] lg:bottom-10 lg:left-10">
           <p className="ds-label text-primary/80">{HERO.eyebrow}</p>
-          <p className="mt-4 text-[clamp(14px,1.05vw,17px)] leading-[1.7] text-foreground/90">{HERO.claim}</p>
+          <p className="mt-4 text-[clamp(14px,1.05vw,17px)] leading-[1.7] text-foreground/90">
+            {HERO.claim}
+          </p>
           <p className="ds-label mt-3 text-muted-foreground/50">{PROFILE.heroMeta}</p>
+          <p className="ds-label mt-6 inline-flex items-center gap-2.5 text-foreground/55">
+            <span className="gaze-dot h-1.5 w-1.5 rounded-full bg-primary" />
+            移动鼠标 · 眼睛会跟着你
+          </p>
         </div>
 
-        <div className="absolute right-6 bottom-8 z-30 flex flex-col items-end gap-3 lg:right-10 lg:bottom-10">
+        <div className="absolute right-6 bottom-8 z-20 flex flex-col items-end gap-3 lg:right-10 lg:bottom-10">
           <button
             type="button"
             onClick={() => scrollToSection('work')}
@@ -176,10 +97,6 @@ export default function HeroSection() {
             <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
         </div>
-
-        {/* 上下暗场 */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[14%] bg-[linear-gradient(180deg,rgba(8,9,10,0.75)_0%,transparent_100%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[12%] bg-[linear-gradient(0deg,rgba(8,9,10,0.85)_0%,transparent_100%)]" />
       </div>
 
       {/* 作品索引条：对应视频里的缩略卡带 */}
