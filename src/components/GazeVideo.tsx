@@ -98,7 +98,7 @@ export default function GazeVideo({ src, poster, className = '' }: Props) {
     let last = performance.now();
     let visible = true;
 
-    // 画面在容器里的实际位置（object-contain）
+    // 画面在容器里的实际位置（桌面铺满 cover / 窄屏 contain）
     const fit = { scale: 1, ox: 0, oy: 0, w: 0, h: 0 };
 
     // 当前 / 目标视线（单位圆内的向量）
@@ -122,7 +122,12 @@ export default function GazeVideo({ src, poster, className = '' }: Props) {
       canvas.style.height = `${r.height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const scale = Math.min(r.width / VIDEO_W, r.height / VIDEO_H);
+      // 桌面端铺满整屏（cover），窄屏保持 16:9 完整画面（contain）
+      const cover = window.matchMedia('(min-width: 1024px)').matches;
+      video.style.objectFit = cover ? 'cover' : 'contain';
+      const scale = cover
+        ? Math.max(r.width / VIDEO_W, r.height / VIDEO_H)
+        : Math.min(r.width / VIDEO_W, r.height / VIDEO_H);
       fit.scale = scale;
       fit.w = r.width;
       fit.h = r.height;
@@ -234,10 +239,8 @@ export default function GazeVideo({ src, poster, className = '' }: Props) {
       const r = panel.getBoundingClientRect();
       if (!r.width) return;
       const scale = fit.scale || Math.min(r.width / VIDEO_W, r.height / VIDEO_H);
-      const ox = (r.width - VIDEO_W * scale) / 2;
-      const oy = (r.height - VIDEO_H * scale) / 2;
-      const ax = r.left + ox + ANCHOR.x * scale;
-      const ay = r.top + oy + ANCHOR.y * scale;
+      const ax = r.left + fit.ox + ANCHOR.x * scale;
+      const ay = r.top + fit.oy + ANCHOR.y * scale;
 
       const reach = Math.max(PULL_MIN, r.width * PULL_RATIO);
       let vx = (e.clientX - ax) / reach;
@@ -317,7 +320,7 @@ export default function GazeVideo({ src, poster, className = '' }: Props) {
     >
       <video
         ref={videoRef}
-        className="h-full w-full object-contain"
+        className="h-full w-full object-cover"
         src={src}
         poster={poster}
         muted

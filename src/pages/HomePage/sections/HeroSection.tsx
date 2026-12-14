@@ -59,12 +59,10 @@ export default function HeroSection() {
           />
         </div>
 
-        {/* 四周往里压暗，让画面边缘融进底色（桌面端文字压在画面上时才需要） */}
-        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(122%_106%_at_50%_44%,transparent_50%,rgba(6,7,8,0.8)_100%)] lg:block" />
-        <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[10%] bg-[linear-gradient(90deg,#060708_0%,rgba(6,7,8,0.86)_38%,rgba(6,7,8,0.3)_70%,transparent_100%)] lg:block" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[10%] bg-[linear-gradient(270deg,#060708_0%,rgba(6,7,8,0.86)_38%,rgba(6,7,8,0.3)_70%,transparent_100%)] lg:block" />
+        {/* 四周往里压暗，让画面边缘融进底色（画面已铺满，只保留很轻的暗角） */}
+        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(128%_112%_at_50%_46%,transparent_62%,rgba(6,7,8,0.55)_100%)] lg:block" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-[16%] bg-[linear-gradient(180deg,rgba(6,7,8,0.7)_0%,transparent_100%)] lg:bg-[linear-gradient(180deg,rgba(6,7,8,0.85)_0%,transparent_100%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[36%] bg-[linear-gradient(0deg,rgba(6,7,8,0.96)_0%,rgba(6,7,8,0.72)_38%,transparent_100%)] lg:block" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[38%] bg-[linear-gradient(0deg,rgba(6,7,8,0.94)_0%,rgba(6,7,8,0.6)_42%,transparent_100%)] lg:block" />
 
         {/* 四角信息 */}
         <div className="relative z-20 px-6 pt-6 pb-2 lg:absolute lg:bottom-10 lg:left-10 lg:max-w-[360px] lg:p-0">
