@@ -39,12 +39,12 @@ export default function WorksSection() {
 
         {/* 3D 展台 */}
         <Reveal>
-          <div className="relative mt-10 lg:mt-14">
+          <div className="relative mt-8 lg:mt-10">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(58%_52%_at_50%_44%,rgba(255,197,124,0.13),transparent_72%)]"
             />
-            <div className="relative mx-auto h-[clamp(440px,72vh,820px)] w-full max-w-[1240px]">
+            <div className="relative mx-auto h-[clamp(420px,60vh,720px)] w-full max-w-[1240px]">
               <FolderScene />
 
               <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between">
