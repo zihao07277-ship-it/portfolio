@@ -99,10 +99,9 @@ export const HERO = {
 
 /** 首屏底部的横向作品索引条 */
 export const HERO_TICKER: { no: string; title: string; year: string }[] = [
-  { no: '01', title: '亚洲宠物展', year: '2024' },
-  { no: '02', title: '双 11 大促主视觉', year: '2024' },
-  { no: '03', title: '品牌 IP 系列视觉', year: '2025' },
-  { no: '04', title: 'AIGC 视觉工作流', year: '2026' },
+  { no: '01', title: '电商设计', year: '2024' },
+  { no: '02', title: 'IP 设计', year: '2025' },
+  { no: '03', title: 'AIGC 设计', year: '2026' },
 ];
 
 export const STATS: IProfileStat[] = [
