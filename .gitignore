@@ -62,3 +62,6 @@ pnpm-lock.yaml
 
 # Agent files
 .agent/
+
+# 原始设计图（贴图源文件，不打进仓库）
+_source/

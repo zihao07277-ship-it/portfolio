@@ -75,8 +75,11 @@ export default function HeroSection() {
         {/* 画面下沿压暗，让人物脚部融进底色 */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[24%] bg-[linear-gradient(0deg,rgba(7,8,10,0.92)_0%,rgba(7,8,10,0.45)_45%,transparent_100%)] lg:block" />
 
+        {/* 中等宽度（iPad 横屏）：左侧压暗，保证文案不压在人物身上 */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-[15] hidden w-[58%] bg-[linear-gradient(90deg,rgba(7,8,10,0.95)_0%,rgba(7,8,10,0.78)_30%,rgba(7,8,10,0.34)_58%,transparent_100%)] lg:max-xl:block" />
+
         {/* 左下信息 */}
-        <div className="relative z-20 px-6 pt-6 pb-2 lg:absolute lg:bottom-9 lg:left-10 lg:max-w-[340px] lg:p-0">
+        <div className="relative z-20 px-6 pt-6 pb-2 lg:absolute lg:bottom-9 lg:left-10 lg:max-w-[340px] lg:max-xl:max-w-[300px] lg:p-0">
           <p className="ds-label text-primary/80">{HERO.eyebrow}</p>
           <p className="mt-4 text-[clamp(14px,1.05vw,17px)] leading-[1.7] text-foreground/90">
             {HERO.claim}
@@ -84,8 +87,8 @@ export default function HeroSection() {
           <p className="ds-label mt-3 text-muted-foreground/50">{PROFILE.heroMeta}</p>
           <p className="ds-label mt-6 inline-flex items-center gap-2.5 text-foreground/55">
             <span className="gaze-dot h-1.5 w-1.5 rounded-full bg-primary" />
-            <span className="hidden lg:inline">移动鼠标 · 眼睛会跟着你</span>
-            <span className="lg:hidden">滑动屏幕 · 眼睛会跟着你</span>
+            <span className="hidden [@media(hover:hover)]:inline">移动鼠标 · 眼睛会跟着你</span>
+            <span className="[@media(hover:hover)]:hidden">滑动屏幕 · 眼睛会跟着你</span>
           </p>
         </div>
 

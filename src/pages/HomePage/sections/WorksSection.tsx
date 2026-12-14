@@ -55,13 +55,18 @@ export default function WorksSection() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                 <span className="flex items-center gap-2 text-[11.5px] tracking-[0.04em] text-muted-foreground/70">
                   <MousePointer2 className="h-3.5 w-3.5" />
-                  悬停放大 · 点击翻面
+                  <span className="hidden [@media(hover:hover)]:inline">悬停放大 · 点击翻面</span>
+                  <span className="[@media(hover:hover)]:hidden">点白色标签翻面</span>
                 </span>
                 <span className="flex items-center gap-2 text-[11.5px] tracking-[0.04em] text-muted-foreground/70">
                   <MoveDown className="h-3.5 w-3.5" />
-                  滑动切换正反面
+                  <span className="hidden [@media(hover:hover)]:inline">滑动切换正反面</span>
+                  <span className="[@media(hover:hover)]:hidden">按住拖动旋转查看</span>
                 </span>
-                <span className="text-[11.5px] tracking-[0.04em] text-primary/70">
+                <span className="[@media(hover:hover)]:hidden text-[11.5px] tracking-[0.04em] text-primary/70">
+                  背面点击：解开封口线 · 点纸页回正面
+                </span>
+                <span className="hidden [@media(hover:hover)]:inline text-[11.5px] tracking-[0.04em] text-primary/70">
                   背面点击：晃动 + 解开封口线
                 </span>
               </div>
