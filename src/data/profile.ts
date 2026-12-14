@@ -78,6 +78,7 @@ export const PROFILE = {
   target: '视觉设计师',
   salary: '10–15K',
   heroCharacter: '/assets/hero-character-clean.png',
+  heroPortrait: '/assets/hero-character-hq.webp',
   heroVideo: '/assets/eyes-loop.mp4',
   heroPoster: '/assets/eyes-poster.jpg',
   heroCaption: '3D CHARACTER — AIGC VISUAL STUDY',

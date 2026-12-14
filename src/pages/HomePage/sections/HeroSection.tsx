@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { HERO, HERO_TICKER, PROFILE } from '@/data/profile';
 import { assetUrl } from '@/lib/asset';
-import GazeVideo from '@/components/GazeVideo';
+import HeroPortrait from '@/components/HeroPortrait';
 
 function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -21,7 +21,8 @@ export default function HeroSection() {
     const apply = () => {
       const y = Math.min(window.scrollY, 900);
       el.style.setProperty('--stage-fade', `${Math.max(0, 1 - y / 820)}`);
-      el.style.setProperty('--stage-y', `${y * 0.06}px`);
+      el.style.setProperty('--stage-y', `${y * 0.05}px`);
+      el.style.setProperty('--stage-word-y', `${y * -0.12}px`);
       raf = 0;
     };
     const onScroll = () => {
@@ -44,28 +45,38 @@ export default function HeroSection() {
 
       <div
         ref={stageRef}
-        className="relative flex flex-col overflow-hidden bg-black pt-[72px] lg:block lg:h-[calc(100svh-172px)] lg:min-h-[560px] lg:pt-0"
+        className="relative flex flex-col overflow-hidden bg-[#07080a] pt-[64px] lg:block lg:h-[calc(100svh-122px)] lg:min-h-[600px] lg:pt-0"
         style={{ opacity: 'var(--stage-fade, 1)' }}
       >
-        {/* 主视觉：16:9 素材，居中铺满主体区域，不裁不拉伸 */}
+        {/* 人物身后的一束冷光，托住悬浮感 */}
         <div
-          className="relative aspect-video w-full lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
-          style={{ transform: 'translate3d(0, var(--stage-y, 0), 0)' }}
+          className="pointer-events-none absolute left-1/2 top-[46%] hidden h-[62%] w-[52%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(120,170,255,0.16),rgba(120,170,255,0.04)_55%,transparent_100%)] blur-[60px] lg:block"
+          aria-hidden
+        />
+
+        {/* 人物身后的一行巨字：只被人物挡住中间一段 */}
+        <div
+          className="relative z-0 flex justify-center px-4 pt-10 lg:absolute lg:inset-x-0 lg:top-[13%] lg:px-0 lg:pt-0"
+          style={{ transform: 'translate3d(0, var(--stage-word-y, 0), 0)' }}
         >
-          <GazeVideo
-            src={assetUrl(PROFILE.heroVideo)}
-            poster={assetUrl(PROFILE.heroPoster)}
-            className="select-none"
-          />
+          <span className="metal ds-display block whitespace-nowrap text-center text-[clamp(38px,9.4vw,168px)] leading-[0.92] font-semibold tracking-[-0.03em] select-none">
+            {HERO.titleEnTop} {HERO.titleEnBottom}
+          </span>
         </div>
 
-        {/* 四周往里压暗，让画面边缘融进底色（画面已铺满，只保留很轻的暗角） */}
-        <div className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(128%_112%_at_50%_46%,transparent_62%,rgba(6,7,8,0.55)_100%)] lg:block" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[16%] bg-[linear-gradient(180deg,rgba(6,7,8,0.7)_0%,transparent_100%)] lg:bg-[linear-gradient(180deg,rgba(6,7,8,0.85)_0%,transparent_100%)]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[38%] bg-[linear-gradient(0deg,rgba(6,7,8,0.94)_0%,rgba(6,7,8,0.6)_42%,transparent_100%)] lg:block" />
+        {/* 悬浮人物 + 眼球跟随 */}
+        <div
+          className="relative z-10 mx-auto w-full lg:absolute lg:inset-0 lg:h-auto lg:pt-[4%] lg:pb-0"
+          style={{ transform: 'translate3d(0, var(--stage-y, 0), 0)' }}
+        >
+          <HeroPortrait src={assetUrl(PROFILE.heroPortrait)} />
+        </div>
 
-        {/* 四角信息 */}
-        <div className="relative z-20 px-6 pt-6 pb-2 lg:absolute lg:bottom-10 lg:left-10 lg:max-w-[360px] lg:p-0">
+        {/* 画面下沿压暗，让人物脚部融进底色 */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[24%] bg-[linear-gradient(0deg,rgba(7,8,10,0.92)_0%,rgba(7,8,10,0.45)_45%,transparent_100%)] lg:block" />
+
+        {/* 左下信息 */}
+        <div className="relative z-20 px-6 pt-6 pb-2 lg:absolute lg:bottom-9 lg:left-10 lg:max-w-[340px] lg:p-0">
           <p className="ds-label text-primary/80">{HERO.eyebrow}</p>
           <p className="mt-4 text-[clamp(14px,1.05vw,17px)] leading-[1.7] text-foreground/90">
             {HERO.claim}
@@ -78,7 +89,8 @@ export default function HeroSection() {
           </p>
         </div>
 
-        <div className="relative z-20 flex items-center gap-5 px-6 pt-2 pb-8 lg:absolute lg:right-10 lg:bottom-10 lg:flex-col lg:items-end lg:gap-3 lg:p-0">
+        {/* 右下 CTA */}
+        <div className="relative z-20 flex items-center gap-5 px-6 pt-2 pb-8 lg:absolute lg:right-10 lg:bottom-9 lg:flex-col lg:items-end lg:gap-3 lg:p-0">
           <button
             type="button"
             onClick={() => scrollToSection('work')}
@@ -98,7 +110,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* 作品索引条：对应视频里的缩略卡带 */}
+      {/* 作品索引条 */}
       <div className="relative border-y border-border/70 bg-background">
         <div className="mx-auto flex w-full max-w-[1700px] items-center gap-6 px-6 lg:px-10">
           <span className="ds-label shrink-0 py-5 text-muted-foreground/55">WORKS INDEX</span>

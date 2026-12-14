@@ -331,6 +331,34 @@
     pointer-events: none;
   }
 
+  /* 首屏悬浮人物：呼吸浮动 + 鼠标视差 + 落地阴影 */
+  .hero-float {
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+    rotate: var(--pr, 0deg);
+    animation: hero-bob 7.5s ease-in-out infinite;
+    will-change: transform, rotate;
+  }
+
+  .hero-shadow {
+    filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.6));
+  }
+
+  @keyframes hero-bob {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-float {
+      animation: none;
+    }
+  }
+
   /* 首屏角色：从下方升起，之后轻微浮动 */
   .hero-figure {
     animation:
