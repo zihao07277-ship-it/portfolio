@@ -12,9 +12,9 @@ export default function PageSection({ id, children, className }: PageSectionProp
   return (
     <section
       id={id}
-      className={cn('relative scroll-mt-[72px] border-t border-border/70', className)}
+      className={cn('relative scroll-mt-[64px] border-t border-border/70 lg:scroll-mt-[72px]', className)}
     >
-      <div className="mx-auto w-full max-w-[1700px] px-6 py-24 lg:px-10 lg:py-32">
+      <div className="mx-auto w-full max-w-[1700px] px-5 py-20 sm:px-6 lg:px-10 lg:py-32">
         {children}
       </div>
     </section>

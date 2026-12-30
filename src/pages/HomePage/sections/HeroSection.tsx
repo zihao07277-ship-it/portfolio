@@ -79,9 +79,9 @@ export default function HeroSection() {
         <div className="pointer-events-none absolute inset-y-0 left-0 z-[15] hidden w-[58%] bg-[linear-gradient(90deg,rgba(7,8,10,0.95)_0%,rgba(7,8,10,0.78)_30%,rgba(7,8,10,0.34)_58%,transparent_100%)] lg:max-xl:block" />
 
         {/* 左下信息 */}
-        <div className="relative z-20 px-6 pt-6 pb-2 lg:absolute lg:bottom-9 lg:left-10 lg:max-w-[340px] lg:max-xl:max-w-[300px] lg:p-0">
+        <div className="relative z-20 px-5 pt-7 pb-2 sm:px-6 lg:absolute lg:bottom-9 lg:left-10 lg:max-w-[340px] lg:max-xl:max-w-[300px] lg:p-0">
           <p className="ds-label text-primary/80">{HERO.eyebrow}</p>
-          <p className="mt-4 text-[clamp(14px,1.05vw,17px)] leading-[1.7] text-foreground/90">
+          <p className="mt-4 text-[clamp(15px,1.05vw,17px)] leading-[1.7] text-foreground/90">
             {HERO.claim}
           </p>
           <p className="ds-label mt-3 text-muted-foreground/50">{PROFILE.heroMeta}</p>
@@ -93,7 +93,7 @@ export default function HeroSection() {
         </div>
 
         {/* 右下 CTA */}
-        <div className="relative z-20 flex items-center gap-5 px-6 pt-2 pb-8 lg:absolute lg:right-10 lg:bottom-9 lg:flex-col lg:items-end lg:gap-3 lg:p-0">
+        <div className="relative z-20 flex items-center gap-5 px-5 pt-2 pb-8 sm:px-6 lg:absolute lg:right-10 lg:bottom-9 lg:flex-col lg:items-end lg:gap-3 lg:p-0">
           <button
             type="button"
             onClick={() => scrollToSection('work')}
@@ -115,15 +115,15 @@ export default function HeroSection() {
 
       {/* 作品索引条 */}
       <div className="relative border-y border-border/70 bg-background">
-        <div className="mx-auto flex w-full max-w-[1700px] items-center gap-6 px-6 lg:px-10">
-          <span className="ds-label shrink-0 py-5 text-muted-foreground/55">WORKS INDEX</span>
-          <div className="no-scrollbar hidden min-w-0 flex-1 items-center overflow-hidden md:flex">
+        <div className="mx-auto flex w-full max-w-[1700px] items-center gap-4 px-4 sm:gap-6 sm:px-6 lg:px-10">
+          <span className="ds-label shrink-0 py-4 text-muted-foreground/55 sm:py-5">WORKS INDEX</span>
+          <div className="no-scrollbar flex min-w-0 flex-1 items-center overflow-x-auto md:overflow-hidden">
             {HERO_TICKER.map((item) => (
               <button
                 key={item.no}
                 type="button"
                 onClick={() => scrollToSection('work')}
-                className="group flex shrink-0 items-baseline gap-2.5 border-l border-border/60 px-6 py-5 text-left transition-colors hover:border-primary/50"
+                className="group flex shrink-0 items-baseline gap-2 border-l border-border/60 px-4 py-4 text-left transition-colors hover:border-primary/50 sm:gap-2.5 sm:px-6 sm:py-5"
               >
                 <span className="ds-label text-primary/70">{item.no}</span>
                 <span className="text-[13px] whitespace-nowrap text-foreground/80 transition-colors group-hover:text-foreground">
@@ -133,7 +133,9 @@ export default function HeroSection() {
               </button>
             ))}
           </div>
-          <span className="ds-label ml-auto shrink-0 text-muted-foreground/40">{HERO.scrollHint}</span>
+          <span className="ds-label ml-auto hidden shrink-0 text-muted-foreground/40 md:block">
+            {HERO.scrollHint}
+          </span>
         </div>
       </div>
     </section>

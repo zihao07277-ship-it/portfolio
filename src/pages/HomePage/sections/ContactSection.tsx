@@ -18,14 +18,14 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="panel-rise relative -mt-10 flex min-h-[100svh] scroll-mt-[72px] flex-col justify-between overflow-hidden border-t border-border bg-background pt-16"
+      className="panel-rise relative -mt-10 flex min-h-[100svh] scroll-mt-[64px] flex-col justify-between overflow-hidden border-t border-border bg-background pt-16 lg:scroll-mt-[72px]"
     >
       <div className="grid-plate absolute inset-0 opacity-25" />
       <div className="vignette absolute inset-0" />
       <div className="pointer-events-none absolute -top-[18%] left-1/2 h-[46vw] w-[46vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(79,125,243,0.16)_0%,transparent_66%)] blur-[8px]" />
 
-      <div className="relative mx-auto flex w-full max-w-[1700px] flex-1 items-center px-6 py-20 lg:px-10">
-        <div className="grid w-full gap-14 lg:grid-cols-12 lg:gap-16">
+      <div className="relative mx-auto flex w-full max-w-[1700px] flex-1 items-center px-5 py-16 sm:px-6 sm:py-20 lg:px-10">
+        <div className="grid w-full gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-4">
               <span className="ds-label text-primary/80">03</span>
@@ -76,25 +76,36 @@ export default function ContactSection() {
             </div>
 
             <div className="mt-5 border-t border-border">
-              {CONTACTS.map((item) => (
-                <div
-                  key={item.label}
-                  className="group flex items-center justify-between gap-6 border-b border-border py-4"
-                >
-                  <span className="ds-label text-muted-foreground/75">{item.label}</span>
-                  <span className="flex items-center gap-2 text-[14px] tracking-[0.02em] text-foreground/85 transition-colors group-hover:text-primary">
+              {CONTACTS.map((item) => {
+                const rowClass =
+                  'group flex items-center justify-between gap-4 border-b border-border py-4';
+                const valueClass =
+                  'flex min-w-0 items-center justify-end gap-2 text-right text-[13px] leading-snug tracking-[0.02em] text-foreground/85 transition-colors group-hover:text-primary sm:text-[14px]';
+                const value = (
+                  <>
                     {item.value}
-                    {item.href ? <ArrowUpRight className="h-3.5 w-3.5" /> : null}
-                  </span>
-                </div>
-              ))}
+                    {item.href ? <ArrowUpRight className="h-3.5 w-3.5 shrink-0" /> : null}
+                  </>
+                );
+                return item.href ? (
+                  <a key={item.label} href={item.href} className={rowClass}>
+                    <span className="ds-label shrink-0 text-muted-foreground/75">{item.label}</span>
+                    <span className={valueClass}>{value}</span>
+                  </a>
+                ) : (
+                  <div key={item.label} className={rowClass}>
+                    <span className="ds-label shrink-0 text-muted-foreground/75">{item.label}</span>
+                    <span className={valueClass}>{value}</span>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </div>
 
-      <footer className="relative border-t border-border/60">
-        <div className="mx-auto flex w-full max-w-[1700px] flex-col gap-2 px-6 py-6 text-[11px] tracking-[0.1em] text-muted-foreground lg:flex-row lg:items-center lg:justify-between lg:px-10">
+      <footer className="relative border-t border-border/60 pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex w-full max-w-[1700px] flex-col gap-2 px-5 py-6 text-[11px] tracking-[0.1em] text-muted-foreground sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-10">
           <span>© 2026 {PROFILE.name} · 个人作品集</span>
           <span>React + Vite · 作品图持续补充中</span>
         </div>

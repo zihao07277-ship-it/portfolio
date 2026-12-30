@@ -102,11 +102,26 @@ export default function FolderScene() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
+
+    // WebGL 不可用（部分低端机/内置浏览器）时退化成静态正面图，避免整屏黑掉
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch {
+      const img = document.createElement('img');
+      img.src = assetUrl('/assets/folder-front.webp');
+      img.alt = 'AiMoYu 设计作品集档案袋';
+      img.decoding = 'async';
+      img.style.cssText = 'width:100%;height:100%;object-fit:contain;';
+      host.appendChild(img);
+      return () => {
+        if (img.parentNode === host) host.removeChild(img);
+      };
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.02;

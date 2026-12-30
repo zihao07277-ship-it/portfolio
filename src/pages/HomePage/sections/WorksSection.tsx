@@ -1,7 +1,42 @@
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { MousePointer2, MoveDown } from 'lucide-react';
 import PageSection from '@/components/PageSection';
 import Reveal from '@/components/Reveal';
-import FolderScene from '@/components/FolderScene';
+
+// three.js 单独分包，滑到作品板块再加载，手机首屏更轻
+const FolderScene = lazy(() => import('@/components/FolderScene'));
+
+function LazyFolderScene() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (ready) return;
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((en) => en.isIntersecting)) {
+          setReady(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '500px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ready]);
+
+  return (
+    <div ref={ref} className="h-full w-full">
+      {ready ? (
+        <Suspense fallback={null}>
+          <FolderScene />
+        </Suspense>
+      ) : null}
+    </div>
+  );
+}
 
 const META = [
   { label: '项目 / PROJECT', value: 'AiMoYu · 设计作品集档案袋' },
@@ -44,32 +79,35 @@ export default function WorksSection() {
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(58%_52%_at_50%_44%,rgba(255,197,124,0.13),transparent_72%)]"
             />
-            <div className="relative mx-auto h-[clamp(420px,60vh,720px)] w-full max-w-[1240px]">
-              <FolderScene />
+            <div className="relative mx-auto h-[clamp(360px,52vh,720px)] w-full max-w-[1240px] sm:h-[clamp(420px,58vh,720px)]">
+              <LazyFolderScene />
 
               <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between">
                 <span className="ds-label text-muted-foreground/45">OBJECT 001 / 档案袋</span>
-                <span className="ds-label text-muted-foreground/45">WEBGL · 60FPS</span>
+                <span className="ds-label hidden text-muted-foreground/45 sm:block">
+                  WEBGL · 60FPS
+                </span>
               </div>
+            </div>
 
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-                <span className="flex items-center gap-2 text-[11.5px] tracking-[0.04em] text-muted-foreground/70">
-                  <MousePointer2 className="h-3.5 w-3.5" />
-                  <span className="hidden [@media(hover:hover)]:inline">悬停放大 · 点击翻面</span>
-                  <span className="[@media(hover:hover)]:hidden">点白色标签翻面</span>
-                </span>
-                <span className="flex items-center gap-2 text-[11.5px] tracking-[0.04em] text-muted-foreground/70">
-                  <MoveDown className="h-3.5 w-3.5" />
-                  <span className="hidden [@media(hover:hover)]:inline">滑动切换正反面</span>
-                  <span className="[@media(hover:hover)]:hidden">按住拖动旋转查看</span>
-                </span>
-                <span className="[@media(hover:hover)]:hidden text-[11.5px] tracking-[0.04em] text-primary/70">
-                  背面点击：解开封口线 · 点纸页回正面
-                </span>
-                <span className="hidden [@media(hover:hover)]:inline text-[11.5px] tracking-[0.04em] text-primary/70">
-                  背面点击：晃动 + 解开封口线
-                </span>
-              </div>
+            {/* 操作提示：手机上放到展台下方，避免压住袋子 */}
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:gap-x-6">
+              <span className="flex items-center gap-2 text-[11.5px] tracking-[0.04em] text-muted-foreground/70">
+                <MousePointer2 className="h-3.5 w-3.5" />
+                <span className="hidden [@media(hover:hover)]:inline">悬停放大 · 点击翻面</span>
+                <span className="[@media(hover:hover)]:hidden">点白色标签翻面</span>
+              </span>
+              <span className="flex items-center gap-2 text-[11.5px] tracking-[0.04em] text-muted-foreground/70">
+                <MoveDown className="h-3.5 w-3.5" />
+                <span className="hidden [@media(hover:hover)]:inline">滑动切换正反面</span>
+                <span className="[@media(hover:hover)]:hidden">按住拖动旋转查看</span>
+              </span>
+              <span className="[@media(hover:hover)]:hidden text-[11.5px] tracking-[0.04em] text-primary/70">
+                背面点击：解开封口线 · 点纸页回正面
+              </span>
+              <span className="hidden [@media(hover:hover)]:inline text-[11.5px] tracking-[0.04em] text-primary/70">
+                背面点击：晃动 + 解开封口线
+              </span>
             </div>
           </div>
         </Reveal>
